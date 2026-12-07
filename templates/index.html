@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Minutes Bot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Meeting Minutes Bot</h1>
+        <p>Record or upload a meeting to generate automated meeting minutes.</p>
+
+        <nav class="main-nav">
+            <a href="/">New Meeting</a>
+            <a href="/history">Memo History</a>
+        </nav>
+    </header>
+
+    <section class="card">
+        <h2>1. Record or Upload Audio</h2>
+
+        <div class="record-controls">
+            <button id="recordBtn">Start Recording</button>
+            <button id="stopBtn" disabled>Stop Recording</button>
+            <span id="recordStatus">Not recording</span>
+        </div>
+
+        <audio id="recordedAudio" controls hidden></audio>
+
+        <div class="divider">OR</div>
+
+        <label for="audioFile">Upload an audio file</label>
+        <input
+            type="file"
+            id="audioFile"
+            accept=".wav,.mp3,audio/wav,audio/mpeg"
+        >
+
+        <p class="hint">
+            Supported formats: WAV and MP3. Maximum size: 25 MB.
+        </p>
+
+        <button id="submitBtn" class="submit-btn">
+            Submit for Analysis
+        </button>
+
+        <p id="statusMessage" role="status"></p>
+    </section>
+
+    <section id="results" hidden>
+
+        <h2>2. Meeting Analysis Results</h2>
+
+        <section id="exportSection">
+            <h2>Download Meeting Minutes</h2>
+
+            <button id="downloadMarkdown">
+                Download Markdown (.md)
+            </button>
+
+            <button id="downloadICS">
+                Download Calendar (.ics)
+            </button>
+        </section>
+
+        <div class="card">
+            <h3>Meeting Summary</h3>
+            <p id="summary"></p>
+        </div>
+
+        <div class="card">
+            <h3>Full Transcript</h3>
+            <p id="transcript"></p>
+        </div>
+
+        <div class="card">
+            <h3>Key Phrases</h3>
+            <div id="keyPhrases" class="tags"></div>
+        </div>
+
+        <div class="card">
+            <h3>Sentiment Analysis</h3>
+            <p id="sentiment"></p>
+            <p id="sentimentScores"></p>
+        </div>
+
+        <div class="card">
+            <h3>Named Entities</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Entity</th>
+                            <th>Category</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="entities"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Decisions</h3>
+            <ol id="decisions"></ol>
+        </div>
+
+        <div class="card">
+            <h3>Action Items</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Assigned To</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="actionItems"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Scheduled Meetings</h3>
+            <div id="meetings"></div>
+        </div>
+
+        <div class="card" id="tts-audio-section">
+            <h3>Text-to-Speech Response</h3>
+
+            <p id="ttsMessage">
+                Your generated meeting summary audio will appear here.
+            </p>
+
+            <audio id="ttsAudio" controls hidden>
+                Your browser does not support HTML5 audio.
+            </audio>
+        </div>
+
+        <div class="card" id="saveConfirmation">
+            <p id="saveStatus">
+                Meeting history is saved by the server after processing.
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

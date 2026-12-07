@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memo History</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Meeting Memo History</h1>
+
+        <nav class="main-nav">
+            <a href="/">New Meeting</a>
+            <a href="/history">Memo History</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Previous Meetings</h2>
+
+        <p id="historyStatus">Loading memo history...</p>
+
+        <div id="memoList"></div>
+
+        <hr>
+
+        <section id="memoDetails" class="card" hidden>
+            <h2 id="detailTitle"></h2>
+            <p id="detailDate"></p>
+
+            <div class="card">
+                <h3>Summary</h3>
+                <pre id="detailSummary"></pre>
+            </div>
+
+            <div class="card">
+                <h3>Full Transcript</h3>
+                <pre id="detailTranscript"></pre>
+            </div>
+
+            <div class="card">
+                <h3>Text-to-Speech Response</h3>
+                <p id="detailAudioMessage">
+                    No audio information available.
+                </p>
+
+                <audio id="detailAudio" controls hidden>
+                    Your browser does not support HTML5 audio.
+                </audio>
+            </div>
+
+            <div class="card">
+                <h3>Sentiment</h3>
+                <p id="detailSentiment"></p>
+            </div>
+
+            <div class="card">
+                <h3>Key Phrases</h3>
+                <ul id="detailPhrases"></ul>
+            </div>
+
+            <div class="card">
+                <h3>Named Entities</h3>
+                <div id="detailEntities"></div>
+            </div>
+
+            <div class="card">
+                <h3>Decisions</h3>
+                <ul id="detailDecisions"></ul>
+            </div>
+
+            <div class="card">
+                <h3>Action Items</h3>
+                <ul id="detailActions"></ul>
+            </div>
+
+            <div class="card">
+                <h3>Scheduled Meetings</h3>
+                <ul id="detailMeetings"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='history.js') }}" defer></script>
+</body>
+</html>
