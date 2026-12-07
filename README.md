@@ -117,13 +117,13 @@ The first extension adds persistent storage and a Memo History page. Before this
 ```powershell
 # Set the resource group and choose a unique storage account name
 $resourceGroup = "cs345-speech-rg"
-$cosmosName = "cs345-memo-history"
-$databaseName = "MemoAnalyzerDB"
-$containerName = "Memos"
-$storageName = "cs345memostorage"
-$blobContainer = "audio-memos"
-$keyVaultName = "cs345-vault-greewa23"
-$appName = "cs345-speech-greewa23"
+$cosmosName = "YOUR_COSMOS_NAME"
+$databaseName = "YOUR_DATABSE_NAME"
+$containerName = "YOUR_CONTAINER_NAME"
+$storageName = "YOUR_STORAGE_NAME"
+$blobContainer = "YOUR_BLOB_CONTAINER_NAME"
+$keyVaultName = "YOUR_KEY_VAULT_NAME"
+$appName = "YOUR_APP_NAME"
 
 # Create the Storage Account
 az storage account create `
