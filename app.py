@@ -73,6 +73,8 @@ for handler in root_logger.handlers[:]:
 from opentelemetry import metrics, trace
 from opentelemetry.trace import Status, StatusCode
 
+class UnsupportedAudioFormat(Exception):
+    pass
 # --------------------------------------------------
 # 1. ENVIRONMENT CONFIGURATION
 # --------------------------------------------------
@@ -705,7 +707,7 @@ def convert_to_wav(input_path, output_path):
 
 
     except subprocess.CalledProcessError as error:
-        raise ValueError(
+        raise UnsupportedAudioFormat(
             "Invalid or unsupported audio file."
         ) from error
 
@@ -2186,11 +2188,7 @@ def process_audio_upload(uploaded_file):
     )[1].lower()
 
     if extension not in ALLOWED_EXTENSIONS:
-        raise ValueError(
-            "Unsupported audio format. "
-            "Supported formats: WAV, MP3, WebM, OGG, "
-            "Opus, AAC and M4A."
-        )
+        raise UnsupportedAudioFormat("Unsupported audio format.")
 
     input_path = None
     wav_path = None
@@ -2893,6 +2891,12 @@ def process():
                 }
             }), 200
 
+        except UnsupportedAudioFormat as error:
+            return jsonify({
+                "success": False,
+                "error": str(error)
+            }), 415
+
         except Exception as error:
 
             app.logger.exception(
@@ -3125,6 +3129,12 @@ def transcribe():
             "confidence": transcription["confidence"],
             "words": transcription["words"]
         }), 200
+
+    except UnsupportedAudioFormat as error:
+        return jsonify({
+            "success": False,
+            "error": str(error)
+        }), 415
 
     except ValueError as error:
 
