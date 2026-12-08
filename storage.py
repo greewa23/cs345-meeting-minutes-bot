@@ -1,9 +1,6 @@
 
 import os
 from azure.storage.blob import BlobServiceClient
-from dotenv import load_dotenv
-
-load_dotenv()
 
 # Read Azure Storage environment variables
 storage_account = os.getenv("AZURE_STORAGE_ACCOUNT")
@@ -34,6 +31,7 @@ container_client = blob_service.get_container_client(
 container_client.get_container_properties()
 
 print("Azure Blob Storage initialized successfully.")
+
 
 def upload_audio(file_path, blob_name):
     """Upload a memo recording to Blob Storage."""
