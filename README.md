@@ -91,7 +91,7 @@ az monitor app-insights component show `
 ```
 The Speech key, Speech region, Language key, Language endpoint, and Application Insights connection string are the five original application configuration values. The Part A setup stores these values in a local .env file. In the deployed application, the Speech key, Language key, and Application Insights connection string are retrieved from Azure Key Vault instead.
 
-The two extensions require additional Azure resources. The Memo History extension requires an Azure Cosmos DB database and container, as well as an Azure Storage Account and Blob Storage container. The Secrets Management extension requires an Azure Key Vault containing the Speech key, Language key, and Application Insights connection string. The deployed App Service must have Managed Identity enabled and permission to read secrets from the Key Vault. The application also requires an Azure App Service plan and Web App for hosting. These additional resources must be created and configured before deployment.
+The two extensions require additional Azure resources. The Memo History extension requires an Azure Cosmos DB database and container, as well as an Azure Storage Account and Blob Storage container. The Secrets Management extension requires an Azure Key Vault containing the Speech key, Language key, Application Insights connection string, Cosmos Key, and Storage key. The deployed App Service must have Managed Identity enabled and permission to read secrets from the Key Vault. The application also requires an Azure App Service plan and Web App for hosting. These additional resources must be created and configured before deployment.
 
 ## Environment Variables
 
@@ -186,9 +186,9 @@ az cosmosdb keys list `
 ```
 Extension 2: Secrets Management with Azure Key Vault
 
-The second extension improves application security through Azure Key Vault and Managed Identity. Previously, sensitive service credentials could be stored in application environment variables. The extension moves the Speech key, Language key, and Application Insights connection string into Azure Key Vault. The App Service Managed Identity authenticates with Key Vault and allows the application to retrieve the required secrets at runtime. This reduces the need to store sensitive credentials directly in the source code and prevents secret values from being committed to GitHub.
+The second extension improves application security through Azure Key Vault and Managed Identity. Previously, sensitive service credentials could be stored in application environment variables. The extension moves the Speech key, Language key, Cosmos key, Storage key, and Application Insights connection string into Azure Key Vault. The App Service Managed Identity authenticates with Key Vault and allows the application to retrieve the required secrets at runtime. This reduces the need to store sensitive credentials directly in the source code and prevents secret values from being committed to GitHub.
 
-In the deployed Azure environment, the Speech key, Language key, and Application Insights connection string are retrieved from Azure Key Vault using Managed Identity. These variables are included in .env.example to document the application's configuration requirements, but the actual secret values are not committed to the repository.
+In the deployed Azure environment, the Speech key, Language key, Cosmos key, Storage key, and Application Insights connection string are retrieved from Azure Key Vault using Managed Identity. These variables are included in .env.example to document the application's configuration requirements, but the actual secret values are not committed to the repository.
 ```powershell
 # Create the Key Vault
 az keyvault create `
