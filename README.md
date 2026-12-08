@@ -12,7 +12,7 @@ The application is hosted using Azure App Service. The main Azure services used 
 
 # Local Setup
 
-Clone the GitHub repository and navigate to the project directory. Create and activate a Python virtual environment, then install the required packages using pip install -r requirements.txt. Copy .env.example to a new file named .env and fill in the appropriate configuration values. The .env file should never be committed to GitHub because it may contain sensitive credentials. Once the environment is configured, run the application using python app.py and open the local Flask address in a browser.
+Clone the GitHub repository and navigate to the project directory. Create and activate a Python virtual environment, then install the required packages using pip install -r requirements.txt. Copy .env.example to a new file named .env and fill in the appropriate configuration values. Run with py app.py.
 
 # Resource Provisioning
 
