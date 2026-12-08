@@ -43,12 +43,22 @@ def load_azure_secrets():
         "APPLICATIONINSIGHTS-CONNECTION-STRING"
     ).value
 
+    cosmos_key = client.get_secret(
+        "AZURE-COSMOS-KEY"
+    ).value
+
+    storage_key = client.get_secret(
+        "AZURE-STORAGE-KEY"
+    ).value
+
     # Make the values available to the existing application.
     os.environ["AZURE_SPEECH_KEY"] = speech_key
     os.environ["AZURE_LANGUAGE_KEY"] = language_key
     os.environ["APPLICATIONINSIGHTS_CONNECTION_STRING"] = (
         app_insights_connection
     )
+    os.environ["AZURE_COSMOS_KEY"] = cosmos_key
+    os.environ["AZURE_STORAGE_KEY"] = storage_key
 
     print("Successfully retrieved Azure credentials from Key Vault.")
 
